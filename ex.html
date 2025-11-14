@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title> E-Commerce Project</title>
+
+<style>
+:root {
+  --accent: #0b63d6;
+  --muted: #666;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: #f6f7fb;
+  color: #222;
+}
+
+header {
+  background: linear-gradient(90deg, #ffffff, #eef6ff);
+  padding: 12px 18px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.container {
+  max-width: 980px;
+  margin: 20px auto;
+  padding: 0 12px;
+}
+
+nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+nav a {
+  color: var(--accent);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+nav a.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.flex {
+  display: flex;
+  gap: 12px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 4px 14px rgba(15,15,15,0.05);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.product .title {
+  font-weight: bold;
+}
+
+.product img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+input,
+textarea,
+select,
+button {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #d6dbe9;
+}
+
+label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.right {
+  margin-left: auto;
+}
+
+.btn {
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+.btn.secondary {
+  background: #eee;
+  color: #111;
+}
+
+.small {
+  font-size: 13px;
+  padding: 6px;
+}
+
+.error {
+  color: #b00020;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 20px 0;
+  margin-top: 30px;
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav id="mainNav">
+        <a href="#" data-page="home" class="nav-link active">Home</a>
+        <a href="#" data-page="products" class="nav-link">Products</a>
+        <a href="#" data-page="orders" class="nav-link">Orders</a>
+        <a href="#" data-page="wishlist" class="nav-link">Wishlist</a>
+        <a href="#" data-page="reviews" class="nav-link">Reviews</a>
+        <a href="#" data-page="support" class="nav-link">Customer Care</a>
+        <a href="#" data-page="contact" class="nav-link">Contact</a>
+        <div class="topbar-right">
+          <button id="btnRegister" class="btn small">Register</button>
+          <button id="btnLogin" class="btn small secondary">Login</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME -->
+    <section id="page-home" class="page">
+      <div class="card">
+        <div class="title-row">
+          <h2 style="margin:0">Welcome to  E-Commerce</h2>
+          <div class="meta" style="margin-left:auto">Demo — localStorage only</div>
+        </div>
+        <p class="muted" style="margin-top:8px">A compact e-commerce demo with login, wishlist, orders, reviews and support messaging </p>
+      </div>
+
+      <h3 style="margin-top:18px">Featured Products</h3>
+      <div id="featured" class="grid"></div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="page-products" class="page" style="display:none">
+      <div class="card">
+        <h2 style="margin:0">All Products</h2>
+        <p class="muted" style="margin-top:6px">Click Buy Now to place an order or add to Wishlist.</p>
+      </div>
+      <div id="productList" class="grid" style="margin-top:12px"></div>
+    </section>
+
+    <!-- ORDERS -->
+    <section id="page-orders" class="page" style="display:none">
+      <div class="card">
+        <h2>Your Orders</h2>
+        <p class="muted">Orders placed by the logged-in user will appear here.</p>
+        <div id="ordersList" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <!-- WISHLIST -->
+    <section id="page-wishlist" class="page" style="display:none">
+      <div class="card">
+        <h2>Your Wishlist</h2>
+        <p class="muted">Items you saved for later.</p>
+        <div id="wishlistList" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="page-reviews" class="page" style="display:none">
+      <div class="card">
+        <h2>Comments & Reviews</h2>
+        <p class="muted">Share feedback about products.</p>
+        <form id="reviewForm" style="margin-top:8px">
+          <label>Name <input id="reviewName" placeholder="Your name"></label>
+          <label>Review <textarea id="reviewText" rows="3" placeholder="Write your review"></textarea></label>
+          <div style="margin-top:6px"><button class="btn" type="submit">Submit Review</button></div>
+        </form>
+        <div id="reviews" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <!-- SUPPORT -->
+    <section id="page-support" class="page" style="display:none">
+      <div class="card">
+        <h2>Customer Care</h2>
+        <p class="muted">Send us a message. Messages are stored locally for demo purposes.</p>
+        <form id="supportForm" style="margin-top:8px">
+          <label>Subject <input id="supportSubject" required></label>
+          <label>Message <textarea id="supportMessage" rows="4" required></textarea></label>
+          <div style="margin-top:6px"><button class="btn" type="submit">Send</button></div>
+        </form>
+        <div id="supportMessages" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="page-contact" class="page" style="display:none">
+      <div class="card">
+        <h2>Contact</h2>
+        <p class="muted">support@example.com • +91-XXXXXXXXXX</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container"> E-Commerce PortalDemo using localStorage</div>
+  </footer>
+
+  <!-- Modal (login/register) -->
+  <div id="modal">
+    <div id="modalCard" class="card">
+      <div id="modalContent"></div>
+      <div style="text-align:right;margin-top:8px"><button class="btn secondary" id="modalClose">Close</button></div>
+    </div>
+  </div>
+
+<script>
+/* -------------------------
+   Sample products & helpers
+   ------------------------- */
+const sampleProducts = [
+  {id:1,title:'Wireless Headphones',price:1299,img:'https://drive.google.com/uc?export=view&id=1-SXpQAE8pOfrY14flc5QOYC2esn-BFNX'},
+  {id:2,title:'Classic Watch',price:2599,img:'https://drive.google.com/uc?export=view&id=1St4BF5yrsJCGJcWHlpp4kF_1lV-fkIOt'},
+  {id:3,title:'Sports Shoes',price:3499,img:'https://drive.google.com/uc?export=view&id=1uNXKz9k2DQvM4VljncA_Us5MMo3HGro_'},
+  {id:4,title:'Backpack',price:999,img:'https://picsum.photos/seed/b1/400/300'}
+];
+
+function lsGet(key, fallback){ const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+function lsSet(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
+
+/* initialize persistent storage if empty */
+if(!localStorage.getItem('products')) lsSet('products', sampleProducts);
+if(!localStorage.getItem('users')) lsSet('users', []);
+if(!localStorage.getItem('reviews')) lsSet('reviews', []);
+if(!localStorage.getItem('support')) lsSet('support', []);
+
+let currentUser = lsGet('currentUser', null);
+const pages = document.querySelectorAll('.page');
+
+/* -------------------------
+   Navigation
+   ------------------------- */
+document.querySelectorAll('.nav-link').forEach(a=>{
+  a.addEventListener('click', e=>{
+    e.preventDefault();
+    const page = a.dataset.page;
+    navigateTo(page);
+  });
+});
+
+function navigateTo(page){
+  pages.forEach(p=> p.style.display = p.id === 'page-'+page ? 'block' : 'none');
+  document.querySelectorAll('.nav-link').forEach(a=> a.classList.toggle('active', a.dataset.page===page));
+  if(page==='home') renderFeatured();
+  if(page==='products') renderProducts();
+  if(page==='orders') renderOrders();
+  if(page==='wishlist') renderWishlist();
+  if(page==='reviews') renderReviews();
+  if(page==='support') renderSupport();
+}
+
+/* -------------------------
+   Modal & Auth UI
+   ------------------------- */
+const btnRegister = document.getElementById('btnRegister');
+const btnLogin = document.getElementById('btnLogin');
+const modal = document.getElementById('modal');
+const modalContent = document.getElementById('modalContent');
+const modalClose = document.getElementById('modalClose');
+
+function showModal(html){ modalContent.innerHTML = html; modal.style.display = 'flex'; }
+function closeModal(){ modal.style.display = 'none'; }
+
+modalClose.addEventListener('click', closeModal);
+
+/* render forms */
+function renderRegisterHTML(){
+  return `
+    <h3 style="margin-top:0">Register</h3>
+    <form id="registerForm">
+      <label>Full Name <input id="regName" required></label>
+      <label>Email <input id="regEmail" required></label>
+      <label>Password <input id="regPass" type="password" required></label>
+      <label>Confirm Password <input id="regPass2" type="password" required></label>
+      <div class="error" id="regError"></div>
+      <div style="margin-top:8px"><button class="btn" type="submit">Create Account</button></div>
+    </form>`;
+}
+
+function renderLoginHTML(){
+  return `
+    <h3 style="margin-top:0">Login</h3>
+    <form id="loginForm">
+      <label>Email <input id="loginEmail" required></label>
+      <label>Password <input id="loginPass" type="password" required></label>
+      <div class="error" id="loginError"></div>
+      <div style="margin-top:8px"><button class="btn" type="submit">Login</button></div>
+    </form>`;
+}
+
+/* attach modal actions from header buttons */
+btnRegister.addEventListener('click', ()=>{ showModal(renderRegisterHTML()); attachRegisterHandlers(); });
+btnLogin.addEventListener('click', ()=>{ showModal(renderLoginHTML()); attachLoginHandlers(); });
+
+/* basic email check */
+function isValidEmail(e){ return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e); }
+
+/* register / login handlers */
+function attachRegisterHandlers(){
+  const form = document.getElementById('registerForm');
+  form.addEventListener('submit', e=>{
+    e.preventDefault();
+    const name = document.getElementById('regName').value.trim();
+    const email = document.getElementById('regEmail').value.trim().toLowerCase();
+    const pass = document.getElementById('regPass').value;
+    const pass2 = document.getElementById('regPass2').value;
+    const err = document.getElementById('regError'); err.textContent='';
+
+    if(!name || !email || !pass){ err.textContent='All fields are required'; return; }
+    if(!isValidEmail(email)){ err.textContent='Please enter a valid email'; return; }
+    if(pass.length < 6){ err.textContent='Password must be at least 6 characters'; return; }
+    if(pass !== pass2){ err.textContent='Passwords do not match'; return; }
+
+    const users = lsGet('users', []);
+    if(users.some(u=>u.email===email)){ err.textContent='An account with this email already exists'; return; }
+
+    const newUser = {id:Date.now(), name, email, pass};
+    users.push(newUser);
+    lsSet('users', users);
+    lsSet('wishlist_'+newUser.email, []);
+    lsSet('orders_'+newUser.email, []);
+    lsSet('currentUser', {email:newUser.email,name:newUser.name});
+    currentUser = {email:newUser.email,name:newUser.name};
+    alert('Account created and logged in as '+newUser.name);
+    closeModal(); updateAuthButtons();
+  });
+}
+
+function attachLoginHandlers(){
+  const form = document.getElementById('loginForm');
+  form.addEventListener('submit', e=>{
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+    const pass = document.getElementById('loginPass').value;
+    const err = document.getElementById('loginError'); err.textContent='';
+
+    if(!isValidEmail(email)){ err.textContent='Please enter a valid email'; return; }
+    const users = lsGet('users', []);
+    const u = users.find(x=>x.email===email && x.pass===pass);
+    if(!u){ err.textContent='Incorrect email or password'; return; }
+
+    lsSet('currentUser',{email:u.email,name:u.name});
+    currentUser = {email:u.email,name:u.name};
+    alert('Logged in as '+u.name);
+    closeModal(); updateAuthButtons();
+  });
+}
+
+/* update header buttons depending on auth */
+function updateAuthButtons(){
+  if(currentUser){
+    btnRegister.textContent = currentUser.name;
+    btnRegister.disabled = true;
+    btnLogin.textContent = 'Logout';
+    btnLogin.classList.remove('secondary');
+    btnLogin.onclick = ()=>{ localStorage.removeItem('currentUser'); currentUser=null; btnRegister.textContent='Register'; btnRegister.disabled=false; btnLogin.textContent='Login'; btnLogin.classList.add('secondary'); alert('Logged out'); };
+  } else {
+    btnRegister.textContent = 'Register'; btnRegister.disabled=false;
+    btnLogin.textContent = 'Login'; btnLogin.classList.add('secondary');
+    btnLogin.onclick = ()=>{ showModal(renderLoginHTML()); attachLoginHandlers(); };
+  }
+}
+
+/* ensure currentUser reflects stored value */
+if(currentUser){ currentUser = lsGet('currentUser', currentUser); }
+updateAuthButtons();
+
+/* -------------------------
+   Product rendering
+   ------------------------- */
+function renderFeatured(){
+  const featured = document.getElementById('featured'); featured.innerHTML='';
+  const products = lsGet('products', sampleProducts).slice(0,3);
+  products.forEach(p=>{
+    const div = document.createElement('div'); div.className='card product';
+    div.innerHTML = `
+      <img src="${p.img}" alt="${p.title}">
+      <div style="padding:8px">
+        <div class="title">${p.title}</div>
+        <div class="muted">₹ ${p.price}</div>
+        <div style="margin-top:8px">
+          <button class="btn small" onclick="addToCart(${p.id})">Buy Now</button>
+          <button class="btn small secondary" onclick="addToWishlist(${p.id})">Wishlist</button>
+        </div>
+      </div>
+    `;
+    featured.appendChild(div);
+  });
+}
+
+function renderProducts(){
+  const list = document.getElementById('productList'); list.innerHTML='';
+  const products = lsGet('products', sampleProducts);
+  products.forEach(p=>{
+    const d = document.createElement('div'); d.className='card product';
+    d.innerHTML = `
+      <img src="${p.img}" alt="${p.title}">
+      <div style="padding:8px">
+        <div class="title">${p.title}</div>
+        <div class="muted">₹ ${p.price}</div>
+        <div style="margin-top:8px">
+          <button class="btn small" onclick="addToCart(${p.id})">Buy Now</button>
+          <button class="btn small secondary" onclick="addToWishlist(${p.id})">Wishlist</button>
+        </div>
+      </div>
+    `;
+    list.appendChild(d);
+  });
+}
+
+/* -------------------------
+   Wishlist & Orders logic
+   ------------------------- */
+window.addToWishlist = function(productId){
+  if(!currentUser){ alert('You must login to add to wishlist'); navigateTo('products'); return; }
+  const p = lsGet('products', []).find(x=>x.id===productId);
+  const key = 'wishlist_'+currentUser.email;
+  const w = lsGet(key, []);
+  if(w.find(x=>x.id===productId)){ alert('Already in wishlist'); return; }
+  w.push(p); lsSet(key, w); alert('Added to wishlist'); renderWishlist();
+}
+
+window.addToCart = function(productId){
+  if(!currentUser){ alert('You must login to place an order'); navigateTo('products'); return; }
+  const p = lsGet('products', []).find(x=>x.id===productId);
+  const key = 'orders_'+currentUser.email;
+  const o = lsGet(key, []);
+  const order = {id:Date.now(), product:p, date: new Date().toISOString()};
+  o.push(order); lsSet(key, o); alert('Order placed'); renderOrders();
+}
+
+function renderWishlist(){
+  const container = document.getElementById('wishlistList'); container.innerHTML='';
+  if(!currentUser){ container.innerHTML='<div class="muted">Please login to view wishlist.</div>'; return; }
+  const w = lsGet('wishlist_'+currentUser.email, []);
+  if(!w.length){ container.innerHTML='<div class="muted">No items in wishlist.</div>'; return; }
+  w.forEach(item=>{
+    const div = document.createElement('div'); div.className='card'; div.style.marginBottom='8px';
+    div.innerHTML = `<div style="display:flex;gap:12px;align-items:center">
+      <img src="${item.img}" style="width:90px;height:70px;object-fit:cover;border-radius:6px">
+      <div><div class="title">${item.title}</div><div class="muted">₹ ${item.price}</div></div>
+      <div class="right"><button class="btn small" onclick="addToCart(${item.id})">Buy</button></div>
+    </div>`;
+    container.appendChild(div);
+  });
+}
+
+function renderOrders(){
+  const container = document.getElementById('ordersList'); container.innerHTML='';
+  if(!currentUser){ container.innerHTML='<div class="muted">Please login to view orders.</div>'; return; }
+  const o = lsGet('orders_'+currentUser.email, []);
+  if(!o.length){ container.innerHTML='<div class="muted">No orders placed yet.</div>'; return; }
+  o.slice().reverse().forEach(ord=>{
+    const d = document.createElement('div'); d.className='card'; d.style.marginBottom='8px';
+    d.innerHTML = `<div style="display:flex;gap:10px;align-items:center">
+      <img src="${ord.product.img}" style="width:90px;height:70px;object-fit:cover;border-radius:6px">
+      <div><b>${ord.product.title}</b><div class="muted">Ordered on: ${new Date(ord.date).toLocaleString()}</div></div>
+    </div>`;
+    container.appendChild(d);
+  });
+}
+
+/* -------------------------
+   Reviews
+   ------------------------- */
+document.getElementById('reviewForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const name = (currentUser && currentUser.name) || document.getElementById('reviewName').value.trim();
+  const text = document.getElementById('reviewText').value.trim();
+  if(!name || !text){ alert('Name and review are required'); return; }
+  const reviews = lsGet('reviews', []);
+  reviews.push({id:Date.now(), name, text, date: new Date().toISOString()});
+  lsSet('reviews', reviews);
+  document.getElementById('reviewText').value='';
+  renderReviews();
+});
+
+function renderReviews(){
+  const container = document.getElementById('reviews'); container.innerHTML='';
+  const reviews = lsGet('reviews', []);
+  if(!reviews.length){ container.innerHTML='<div class="muted">No reviews yet.</div>'; return; }
+  reviews.slice().reverse().forEach(r=>{
+    const d = document.createElement('div'); d.className='card'; d.style.marginBottom='8px';
+    d.innerHTML = `<div><b>${r.name}</b> <span class="muted" style="margin-left:8px">${new Date(r.date).toLocaleString()}</span><div style="margin-top:6px">${r.text}</div></div>`;
+    container.appendChild(d);
+  });
+}
+
+/* -------------------------
+   Support messages
+   ------------------------- */
+document.getElementById('supportForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const subject = document.getElementById('supportSubject').value.trim();
+  const message = document.getElementById('supportMessage').value.trim();
+  if(!subject || !message){ alert('Please fill subject and message'); return; }
+  const support = lsGet('support', []);
+  support.push({id:Date.now(), user: currentUser?currentUser.email:'guest', subject, message, date: new Date().toISOString()});
+  lsSet('support', support);
+  document.getElementById('supportSubject').value=''; document.getElementById('supportMessage').value='';
+  renderSupport();
+});
+
+function renderSupport(){
+  const container = document.getElementById('supportMessages'); container.innerHTML='';
+  const msgs = lsGet('support', []);
+  if(!msgs.length){ container.innerHTML='<div class="muted">No messages yet.</div>'; return; }
+  msgs.slice().reverse().forEach(m=>{
+    const d = document.createElement('div'); d.className='card'; d.style.marginBottom='8px';
+    d.innerHTML = `<div><b>${m.subject}</b> <div class="muted">from ${m.user} · ${new Date(m.date).toLocaleString()}</div><div style="margin-top:6px">${m.message}</div></div>`;
+    container.appendChild(d);
+  });
+}
+
+/* -------------------------
+   Initial render
+   ------------------------- */
+renderFeatured(); renderProducts(); renderReviews(); renderSupport();
+navigateTo('home');
+
+console.log('Simple E-Commerce — Full version loaded. Data in localStorage.');
+</script>
+</body>
+</html>
